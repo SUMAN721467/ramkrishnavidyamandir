@@ -996,20 +996,14 @@ h1, h2, h3, h4, h5, h6 {
    Responsive Design
    ========================================================================== */
 @media (max-width: 1024px) {
-    .hero-title {
-        font-size: 3rem;
+    body {
+        padding-top: 68px; /* Clear wrapped announcement bar */
     }
-    
-    .facilities-grid, .features-grid, .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .footer-container {
-        grid-template-columns: 1fr 1fr;
-    }
-}
 
-@media (max-width: 768px) {
+    .navbar {
+        top: 68px;
+    }
+
     .hamburger {
         display: block;
     }
@@ -1033,6 +1027,21 @@ h1, h2, h3, h4, h5, h6 {
     .nav-links li {
         margin: 15px 0;
     }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .facilities-grid, .features-grid, .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
 
     .hero-title {
         font-size: 2.5rem;
@@ -1535,12 +1544,5 @@ h1, h2, h3, h4, h5, h6 {
         font-size: 0.7rem;
     }
 
-    body {
-        padding-top: 68px; /* Taller wrapped announcement bar */
-    }
-
-    .navbar {
-        top: 68px;
-    }
 }
 

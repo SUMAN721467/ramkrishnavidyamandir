@@ -31,9 +31,38 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    // 2. Sticky Navbar and Back to Top Button
+    // 2. Sticky Navbar, Back to Top and Announcement Bar
     const navbar = document.getElementById('navbar');
     const backToTop = document.getElementById('backToTop');
+    const announcementBar = document.getElementById('announcement-bar');
+
+    const adjustNavbarLayout = () => {
+        if (announcementBar && navbar) {
+            const barHeight = announcementBar.offsetHeight;
+            navbar.style.top = `${barHeight}px`;
+            document.body.style.paddingTop = `${barHeight}px`;
+            
+            // Adjust mobile nav links top position and height dynamically
+            if (window.innerWidth <= 1024 && navLinks) {
+                navLinks.style.top = `${barHeight + navbar.offsetHeight}px`;
+                navLinks.style.height = `calc(100vh - ${barHeight + navbar.offsetHeight}px)`;
+            }
+        }
+    };
+
+    // Use ResizeObserver to dynamically update offsets whenever announcement bar or navbar changes size
+    if (announcementBar && navbar) {
+        const observer = new ResizeObserver(() => {
+            adjustNavbarLayout();
+        });
+        observer.observe(announcementBar);
+        
+        // Also observe navbar to handle scrolled padding changes
+        const navbarObserver = new ResizeObserver(() => {
+            adjustNavbarLayout();
+        });
+        navbarObserver.observe(navbar);
+    }
 
     window.addEventListener('scroll', () => {
         // Sticky Navbar

@@ -1,0 +1,6 @@
+.gemini/
+.agents/
+push.bat
+task.md
+walkthrough.md
+implementation_plan.md

@@ -255,7 +255,7 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .hero {
     min-height: 100vh;
-    background: url('images/hero_banner.png') center/cover no-repeat;
+    background: url('images/hero_banner.jpg') center/cover no-repeat;
     position: relative;
     display: flex;
     align-items: center;
@@ -669,7 +669,7 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .admission {
     padding: 100px 0;
-    background: url('images/hero_banner.png') center/cover fixed no-repeat;
+    background: url('images/hero_banner.jpg') center/cover fixed no-repeat;
     position: relative;
     text-align: center;
 }
